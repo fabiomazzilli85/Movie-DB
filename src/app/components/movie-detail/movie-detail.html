@@ -1,0 +1,106 @@
+<div class="movie-detail-container">
+  <button class="back-btn" (click)="goBack()">
+    ← Torna alla ricerca
+  </button>
+
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Caricamento dettagli film...</p>
+    </div>
+  }
+
+  @if (error && !loading) {
+    <div class="error-message">
+      <span class="error-icon">⚠</span>
+      <div>
+        <p>{{ error }}</p>
+        <button class="retry-btn" (click)="loadMovieDetails()">Riprova</button>
+      </div>
+    </div>
+  }
+
+  @if (movie && !loading) {
+    <div class="movie-content">
+      @if (movie.backdropPath) {
+        <div class="backdrop">
+          <img [src]="movie.backdropPath" [alt]="movie.title" />
+          <div class="backdrop-overlay"></div>
+        </div>
+      }
+
+      <div class="movie-header">
+        <div class="poster-section">
+          @if (movie.posterPath) {
+            <img [src]="movie.posterPath" [alt]="movie.title" class="poster" />
+          } @else {
+            <div class="poster-placeholder">
+              <span>🎬</span>
+            </div>
+          }
+        </div>
+
+        <div class="movie-info-section">
+          <h1 class="movie-title">{{ movie.title }}</h1>
+
+          <div class="movie-meta">
+            @if (movie.releaseDate) {
+              <span class="meta-item">
+                📅 {{ movie.releaseDate | date: 'yyyy' }}
+              </span>
+            }
+            @if (getRuntime()) {
+              <span class="meta-item">⏱ {{ getRuntime() }}</span>
+            }
+            @if (movie.voteAverage) {
+              <span class="meta-item rating">⭐ {{ getRating() }}/10</span>
+            }
+          </div>
+
+          @if (movie.genres && movie.genres.length > 0) {
+            <div class="genres">
+              @for (genre of movie.genres; track genre) {
+                <span class="genre-tag">{{ genre }}</span>
+              }
+            </div>
+          }
+
+          @if (movie.overview) {
+            <div class="overview">
+              <h2>Trama</h2>
+              <p>{{ movie.overview }}</p>
+            </div>
+          }
+
+          @if (movie.cast && movie.cast.length > 0) {
+            <div class="cast">
+              <h2>Cast Principale</h2>
+              <div class="cast-grid">
+                @for (actor of movie.cast; track actor.id) {
+                  <div class="cast-member">
+                    @if (actor.profilePath) {
+                      <img [src]="actor.profilePath" [alt]="actor.name" class="cast-photo" />
+                    } @else {
+                      <div class="cast-photo-placeholder">👤</div>
+                    }
+                    <div class="cast-info">
+                      <p class="actor-name">{{ actor.name }}</p>
+                      @if (actor.character) {
+                        <p class="character-name">{{ actor.character }}</p>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="annotations-section">
+        <h2>Le Mie Annotazioni</h2>
+        <app-annotation-list [movieId]="movieId"></app-annotation-list>
+      </div>
+    </div>
+  }
+</div>

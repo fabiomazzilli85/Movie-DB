@@ -1,0 +1,66 @@
+<div class="search-container">
+  <div class="search-header">
+    <h1>Ricerca Film</h1>
+    <p class="subtitle">Cerca un film e aggiungi le tue annotazioni personali</p>
+  </div>
+
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (ngModelChange)="onSearchChange()"
+      placeholder="Cerca un film per titolo..."
+      class="search-input"
+      autocomplete="off"
+    />
+    @if (searchQuery) {
+      <button class="clear-btn" (click)="clearSearch()" type="button">
+        ✕
+      </button>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Ricerca in corso...</p>
+    </div>
+  }
+
+  @if (error && !loading) {
+    <div class="error-message">
+      <span class="error-icon">⚠</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (movies.length > 0 && !loading) {
+    <div class="results-container">
+      @if (showingPopular) {
+        <h2 class="section-title">Film Popolari</h2>
+        <p class="section-subtitle">Scopri i film più popolari del momento</p>
+      } @else {
+        <p class="results-count">{{ movies.length }} film trovati</p>
+      }
+      <div class="movie-grid">
+        @for (movie of movies; track movie.id) {
+          <div class="movie-card" (click)="selectMovie(movie)">
+            @if (movie.posterPath) {
+              <img [src]="movie.posterPath" [alt]="movie.title" class="movie-poster" />
+            } @else {
+              <div class="poster-placeholder">
+                <span>🎬</span>
+              </div>
+            }
+            <div class="movie-info">
+              <h3 class="movie-title">{{ movie.title }}</h3>
+              @if (movie.year) {
+                <p class="movie-year">{{ movie.year }}</p>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

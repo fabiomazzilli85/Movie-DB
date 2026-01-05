@@ -1,0 +1,49 @@
+<div class="annotation-form">
+  <h3>Aggiungi un'annotazione</h3>
+
+  @if (error) {
+    <div class="error-message">
+      <span class="error-icon">⚠</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  <form (ngSubmit)="addAnnotation()" #annotationForm="ngForm">
+    <textarea
+      [(ngModel)]="annotationText"
+      name="annotationText"
+      class="annotation-textarea"
+      rows="4"
+      placeholder="Scrivi qui la tua annotazione personale sul film..."
+      [disabled]="isSubmitting"
+      maxlength="5000"
+    ></textarea>
+
+    <div class="form-footer">
+      <span class="char-count">
+        {{ annotationText.length }}/5000 caratteri
+      </span>
+      <div class="form-actions">
+        <button
+          type="button"
+          class="clear-btn"
+          (click)="clearForm()"
+          [disabled]="isSubmitting || !annotationText"
+        >
+          Cancella
+        </button>
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="isSubmitting || !annotationText.trim()"
+        >
+          @if (isSubmitting) {
+            <span>Salvando...</span>
+          } @else {
+            <span>Aggiungi Annotazione</span>
+          }
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

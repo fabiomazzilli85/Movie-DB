@@ -1,0 +1,78 @@
+<div class="annotations-container">
+  <app-annotation-form
+    [movieId]="movieId"
+    (annotationAdded)="onAnnotationAdded($event)"
+  ></app-annotation-form>
+
+  @if (error) {
+    <div class="error-message">
+      <span class="error-icon">⚠</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (annotations.length === 0) {
+    <div class="empty-state">
+      <p class="empty-icon">📝</p>
+      <p class="empty-text">Nessuna annotazione ancora.</p>
+      <p class="empty-subtext">Aggiungi la tua prima annotazione per questo film!</p>
+    </div>
+  } @else {
+    <div class="annotations-list">
+      @for (annotation of annotations; track annotation.id) {
+        <div class="annotation-card">
+          @if (editingAnnotationId === annotation.id) {
+            <div class="edit-mode">
+              <textarea
+                [(ngModel)]="editingText"
+                class="edit-textarea"
+                rows="4"
+                placeholder="Modifica la tua annotazione..."
+              ></textarea>
+              <div class="edit-actions">
+                <button
+                  class="save-btn"
+                  (click)="saveEdit(annotation.id)"
+                  [disabled]="!editingText.trim()"
+                >
+                  Salva
+                </button>
+                <button class="cancel-btn" (click)="cancelEdit()">
+                  Annulla
+                </button>
+              </div>
+            </div>
+          } @else {
+            <div class="view-mode">
+              <p class="annotation-text">{{ annotation.text }}</p>
+              <div class="annotation-footer">
+                <span class="annotation-date">
+                  {{ formatDate(annotation.createdAt) }}
+                  @if (annotation.updatedAt) {
+                    <span class="updated-badge">(modificato)</span>
+                  }
+                </span>
+                <div class="annotation-actions">
+                  <button
+                    class="action-btn edit"
+                    (click)="startEdit(annotation)"
+                    title="Modifica"
+                  >
+                    ✏️
+                  </button>
+                  <button
+                    class="action-btn delete"
+                    (click)="deleteAnnotation(annotation.id)"
+                    title="Elimina"
+                  >
+                    🗑️
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>
